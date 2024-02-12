@@ -13,11 +13,11 @@ Welcome to the End-to-End-CICD wiki!
 
 **Server1(Jenkins Master)** 
 Jenkins
-Docker
+
 
 **Server2(Jeknins Agent 1)**
 maven - Packaging and and testing
-
+Docker
 
 **Server3(Jeknins Agent 2)**
 SonarQube
@@ -48,10 +48,25 @@ Server1(Jenkins Master)
 install Java commands.
 <>
 
-install jenkins commands.
+install Jenkins commands.
 <>
 
-confirm if jenkins is running.
+confirm if Jenkins is running.
+
+Server2(Jenkins Agent 1)
+install Jenkins-agent and Java JDK.
+we will need to create another user called Jenkins(`sudo adduser jenkins`), we want to run Jenkins as a specific user and not as root user.
+provide machine root access to user Jenkins (`sudo usermod -aG root jenkins`)
+We will need to install docker on the agent as this will be creating the image and push to DockerHub.
+To be able to create a images, the Jenkins user on this machine will need to run docker commands, there we will need to add the Jekins user to docker group using --> `sudo usermod -aG docker jenkins`
+
+# Create a Remote SSH connection between the Jenkins controller and its Agent
+1 - from the master/controller server, SSH into the agent server (This provides the necessary permission to the user from the master to agent server)
+`ssh username@Agent_IP`
+create the rsa key-pair using the command ssh-keygen.(make sure the ~/.ssh folder is present, create if not)
+copy this rsa_pub of the agent and paste it in the master ~/.ssh/authorized_keys file.
+
+we can also create the connection from jenkins UI by copying and pasting the given command on to the agent from the controller.
 
 # Reverse Proxy using Nginx
 Install nginx on the server that you want to create the reverse proxy on. 
@@ -85,3 +100,15 @@ location /examples {
     proxy_set_header X-Forwarded-Port $server_port;
 }
 ```
+
+Create a symlink which the nginx reads during the startup (from dir sites-available to sites-enabled)
+`sudo ln -s /etc/nginx/sites-available/<file having name of the DNS that you want> /etc/nginx/sites-enabled`
+
+test the config using --> `sudo nginx -t`
+restart --> `sudo systemctl restart nginx`
+
+# Add certificate (with TLS) using certbot
+
+install certbot --> `sudo apt install certbot python3-certbot-nginx`
+
+to create certificate, use the command: `sudo certbot --nginx -d <domain name>`
