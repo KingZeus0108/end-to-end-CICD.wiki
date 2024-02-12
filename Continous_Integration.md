@@ -70,6 +70,7 @@ create the rsa key-pair using the command ssh-keygen.(make sure the ~/.ssh folde
 copy this rsa_pub of the agent and paste it in the master ~/.ssh/authorized_keys file.
 
 we can also create the connection from jenkins UI by copying and pasting the given command on to the agent from the controller.
+2 - The Agent setup needs to be also made from the UI. We need to provide the rsa_pub key in the UI, in the credentials section.
 
 # Reverse Proxy using Nginx
 Install nginx on the server that you want to create the reverse proxy on. 
