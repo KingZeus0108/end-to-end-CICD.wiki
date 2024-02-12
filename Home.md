@@ -53,3 +53,34 @@ install jenkins commands.
 
 confirm if jenkins is running.
 
+# Reverse Proxy using Nginx
+Install nginx on the server that you want to create the reverse proxy on. 
+run the below commands:
+`sudo apt update`
+`sudo apt install nginx`
+
+in order for the nginx to serve the content, its necessary to create a server block with correct directives:
+create a file --> `sudo vi /etc/nginx/sites-available/<file having name of the DNS that you want>`
+
+Paste the below block(this is similar to the default, except with latest changes)
+
+`upstream jenkins{
+   server <full IP of the server we want the DNS to be created for>
+}
+
+server {
+    listen 80;
+    server_name www.example.com example.com;
+    location /app {
+        proxy_pass http://127.0.0.1:8080;
+    }
+}
+
+location /examples {
+    proxy_pass http://localhost:8080/examples;
+    proxy_buffering off;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port $server_port;
+}
+`
