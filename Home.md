@@ -33,7 +33,7 @@ SonarQube needs Linux kernel Tuning to function properly, We can do this by edit
 
 **server4(K8 control plane)**
 K8 master
-ArgoCD
+ArgoCD 
 
 **Server5(K8 Agent)**
 K8 agent components
