@@ -64,7 +64,7 @@ create a file --> `sudo vi /etc/nginx/sites-available/<file having name of the D
 
 Paste the below block(this is similar to the default, except with latest changes)
 
-`upstream jenkins{
+``upstream jenkins{
    server <full IP of the server we want the DNS to be created for>
 }
 
@@ -83,4 +83,4 @@ location /examples {
     proxy_set_header X-Forwarded-Host $host;
     proxy_set_header X-Forwarded-Port $server_port;
 }
-`
+``
