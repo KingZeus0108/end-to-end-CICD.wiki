@@ -52,6 +52,9 @@ install Jenkins commands.
 <>
 
 confirm if Jenkins is running.
+We can disable the hogging up of resource on our master by making the number of executors to 0 in the built-in node from the Jenkins UI.
+![image](https://github.com/KingZeus0108/end-to-end-CICD/assets/105196020/8adaf8a7-f8b0-4894-a6ab-443b75c63689)
+
 
 Server2(Jenkins Agent 1)
 install Jenkins-agent and Java JDK.
