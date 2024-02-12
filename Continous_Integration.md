@@ -20,17 +20,9 @@ Server2(Jeknins Agent 1)
 maven - Packaging and and testing
 Docker
 
-Server3(Jeknins Agent 2)
+Server3(Jenkins Agent 2)
 SonarQube
-SonarQube needs Linux kernel Tuning to function properly, We can do this by editing the below files.
-1 - sudo vim /etc/security/limits.conf
-    add --> sonarqube - nofile 65536
-    add --> sonarqube - noproc 4096
-2 - Increase Mapped memory Regions
-    sudo vim /etc/sysctl.conf
-    add --> vm.max_map_count = 262144
-
-**NOTE: Reboot the system,so that the above config can take effect**
+java
 
 server4(K8 control plane)
 K8 master
@@ -56,8 +48,6 @@ confirm if Jenkins is running.
 We can disable the hogging up of resource on our master by making the number of executors to 0 in the built-in node from the Jenkins UI.
 ![image](https://github.com/KingZeus0108/end-to-end-CICD/assets/105196020/8adaf8a7-f8b0-4894-a6ab-443b75c63689)
 
-we need to install maven on the same server as that of the Jenkins UI one, from Manage jenkins> Available Plugins.(search for pipeloine maven integration, maven integration)
-Even Java plugins is needed(search for adapotium> eclispe temurin installer)
 
 **Server2(Jenkins Agent 1)**
 install Jenkins-agent and Java JDK.
@@ -121,52 +111,38 @@ install certbot --> `sudo apt install certbot python3-certbot-nginx`
 to create certificate, use the command: `sudo certbot --nginx -d <domain name>`
 
 
-## Writing Jenkins file.
-```
-pipeline {
-    agent any // This specifies that the pipeline can run on any available agent
-    
-    environment {
-        // Define environment variables here
-        JAVA_HOME = '/usr/lib/jvm/java-11-openjdk-amd64'
-        MAVEN_HOME = '/usr/share/maven'
-        PATH = "$MAVEN_HOME/bin:$PATH"
-    }
-    
-    tools {
-        // Define tools to be used in the pipeline
-        maven 'Maven 3.8.3' // This refers to the Maven installation configured in Jenkins
-        jdk 'Java 11' // This refers to the Java JDK installation configured in Jenkins
-    }
+## Actions and plugins on server1(Jenkins Master, post the master-agent setup)
 
-    stages {
-          stage ('Clean workspace') {
-            steps {
-                cleanWs
-            }
-        }
-        stage('Build') {
-            steps {
-                // Here you can define the steps of your build process
-                echo 'Building...'
-                sh 'mvn clean install' // Example Maven build command
-            }
-        }
-        stage('Test') {
-            steps {
-                // Test stage
-                echo 'Testing...'
-                sh 'mvn test' // Example Maven test command
-            }
-        }
-        stage('Deploy') {
-            steps {
-                // Deployment stage
-                echo 'Deploying...'
-                sh 'mvn deploy' // Example Maven deploy command
-            }
-        }
-    }
-}
+1 - we need to install maven on the same server as that of the Jenkins UI one, from Manage jenkins> Available Plugins.(search for pipeline maven integration, maven integration)
+2 - Even Java plugins is needed (search for adapotium> eclipse temurin installer)
 
-```
+**NOTE: the installed plugin needs to be configured to pick up the version of maven and Java when downloading on the server.** Done in Global tools configuration settings. The names mentioned in the global settings is to be used in the Jenkins file>label section.
+
+3 - **Git - credential setup** - We can create a git token of the main branch of the project and save this in the credentials section in the Jenkins UI. This credential is used as "credentialsId" in Jenkins file.
+
+4 - configure the pipeline to pick up the Jenkins file from the git repo using the git token from the UI.
+
+5 - commit the changes of Jenkins files to trigger the pipeline.
+
+# Setting up of SonarQube
+
+Server3(Jenkins Agent 2)
+1- create Postgres repository
+2- install Postgres
+3- Create Database Repo for SonarQube
+4- install java
+
+SonarQube needs Linux kernel Tuning to function properly, We can do this by editing the below files.
+1 - sudo vim /etc/security/limits.conf
+    add --> sonarqube - nofile 65536
+    add --> sonarqube - noproc 4096
+
+2 - Increase Mapped memory Regions
+    sudo vim /etc/sysctl.conf
+    add --> vm.max_map_count = 262144
+
+**NOTE: Reboot the system, so that the above config can take effect**
+
+Post above steps, we can download and install SonarQube
+
+**visit SonarQube install video**
