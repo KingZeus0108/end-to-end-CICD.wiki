@@ -11,15 +11,16 @@ Welcome to the End-to-End-CICD wiki!
 
 **NOTE:When you install a tool, it by default creates a User on that machine. These users can be added to different groups so that they can inherit their access. Need to define the useradd to the groups for access using chmod**
 
-**Server1(Jenkins Master)** 
+Server1(Jenkins Master)
 Jenkins
+Maven and Java plugins
 
 
-**Server2(Jeknins Agent 1)**
+Server2(Jeknins Agent 1)
 maven - Packaging and and testing
 Docker
 
-**Server3(Jeknins Agent 2)**
+Server3(Jeknins Agent 2)
 SonarQube
 SonarQube needs Linux kernel Tuning to function properly, We can do this by editing the below files.
 1 - sudo vim /etc/security/limits.conf
@@ -31,16 +32,16 @@ SonarQube needs Linux kernel Tuning to function properly, We can do this by edit
 
 **NOTE: Reboot the system,so that the above config can take effect**
 
-**server4(K8 control plane)**
+server4(K8 control plane)
 K8 master
 ArgoCD 
 
-**Server5(K8 Agent)**
+Server5(K8 Agent)
 K8 agent components
 Docker
 
 
-Server1(Jenkins Master)
+**Server1(Jenkins Master)**
 **NOTE: Any tools that we will be installing on worker Nodes, the corresponding plugins must be installed in Jekins via the UI.**
 1- sudo apt update
 2- sudo apt upgrade 
@@ -55,8 +56,10 @@ confirm if Jenkins is running.
 We can disable the hogging up of resource on our master by making the number of executors to 0 in the built-in node from the Jenkins UI.
 ![image](https://github.com/KingZeus0108/end-to-end-CICD/assets/105196020/8adaf8a7-f8b0-4894-a6ab-443b75c63689)
 
+we need to install maven on the same server as that of the Jenkins UI one, from Manage jenkins> Available Plugins.(search for pipeloine maven integration, maven integration)
+Even Java plugins is needed(search for adapotium> eclispe temurin installer)
 
-Server2(Jenkins Agent 1)
+**Server2(Jenkins Agent 1)**
 install Jenkins-agent and Java JDK.
 we will need to create another user called Jenkins(`sudo adduser jenkins`), we want to run Jenkins as a specific user and not as root user.
 provide machine root access to user Jenkins (`sudo usermod -aG root jenkins`)
@@ -116,3 +119,54 @@ restart --> `sudo systemctl restart nginx`
 install certbot --> `sudo apt install certbot python3-certbot-nginx`
 
 to create certificate, use the command: `sudo certbot --nginx -d <domain name>`
+
+
+## Writing Jenkins file.
+```
+pipeline {
+    agent any // This specifies that the pipeline can run on any available agent
+    
+    environment {
+        // Define environment variables here
+        JAVA_HOME = '/usr/lib/jvm/java-11-openjdk-amd64'
+        MAVEN_HOME = '/usr/share/maven'
+        PATH = "$MAVEN_HOME/bin:$PATH"
+    }
+    
+    tools {
+        // Define tools to be used in the pipeline
+        maven 'Maven 3.8.3' // This refers to the Maven installation configured in Jenkins
+        jdk 'Java 11' // This refers to the Java JDK installation configured in Jenkins
+    }
+
+    stages {
+          stage ('Clean workspace') {
+            steps {
+                cleanWs
+            }
+        }
+        stage('Build') {
+            steps {
+                // Here you can define the steps of your build process
+                echo 'Building...'
+                sh 'mvn clean install' // Example Maven build command
+            }
+        }
+        stage('Test') {
+            steps {
+                // Test stage
+                echo 'Testing...'
+                sh 'mvn test' // Example Maven test command
+            }
+        }
+        stage('Deploy') {
+            steps {
+                // Deployment stage
+                echo 'Deploying...'
+                sh 'mvn deploy' // Example Maven deploy command
+            }
+        }
+    }
+}
+
+```
