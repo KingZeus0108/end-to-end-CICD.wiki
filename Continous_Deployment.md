@@ -103,3 +103,36 @@ example create a file called app-config.yaml and paste the copied content here. 
     b) `argocd cluster add <context, "default" in this case> --name <name of the cluster we want to use>`  [context is using - app-config.yaml]
 
 **Registration of the agent node can be post successful login.**
+
+#Deployment and Service YAML file.
+
+create deplyment and svc file. apply using kubectl on the control-plane.
+
+**We can create the Application (service and its underlying pods using deployment file) on the UI of the ArgoCD or create Manifest file and create this from the CLI**
+
+Prune - Helps delete any resource created manually 
+Self Heal - Helps sync the actual state and desired state by bringing up resource if deleted accidently or done by machine. 
+
+Select the designation to create the resource as "Agent-node" in the UI.
+
+
+##Trigger the CD job after the CI Automatically 
+
+This integration can be done on the UI as well.
+
+To achieve this as a **stage** in the Jenkins File, we can add another stage- We will be using the API of the jenkins.
+We must specify some of the headers when using the API
+
+we will be passing in a token as parameter that we will be getting from Jenkins 3rd pipeline that will integrate CI and CD. This needs to be included in the Jenkins URL that we mention in the Stage(Tigger CD Pipeline)
+
+On the Jekins UI, create another Pipeline. configure it and select the "This Project is parameterized" > add a string parameter> mention the name of the name of the token = IMAGE_TAG. and add the token name = gitops-token in the UI.
+
+This Pipeline will need another Git-repo that has the Deployment and svc yaml file and the new Jenkins file(This is what the ArgoCD will watch to get the desired state)
+
+
+#Edit the image name in the deployment.yaml with the new Tag for every build.
+We can achieve this by adding another stage in the Jenkins file. 
+
+
+
+
