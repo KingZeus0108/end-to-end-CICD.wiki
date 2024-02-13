@@ -125,7 +125,11 @@ We must specify some of the headers when using the API
 
 we will be passing in a token as parameter that we will be getting from Jenkins 3rd pipeline that will integrate CI and CD. This needs to be included in the Jenkins URL that we mention in the Stage(Tigger CD Pipeline)
 
-On the Jekins UI, create another Pipeline. configure it and select the "This Project is parameterized" > add a string parameter> mention the name of the name of the token = IMAGE_TAG. and add the token name = gitops-token in the UI.
+On the Jekins UI, create another Pipeline. configure it and select the "This Project is parameterized" > select add a string parameter> mention the name of the name of the token = IMAGE_TAG. This generated token is passed as Gitop-token in the URL that is used in stage to trigger the CD pipeline. 
+
+#To create the API, click username on the Top right of the screen>configure> name the token as JENKINS_API_TOKEN> click Generate.
+
+This newly created token is added in the credential section which will be used by the 1st pipeline to trigger the second one.
 
 This Pipeline will need another Git-repo that has the Deployment and svc yaml file and the new Jenkins file[CI-CD] (This is what the ArgoCD will watch to get the desired state)
 
