@@ -146,3 +146,40 @@ SonarQube needs Linux kernel Tuning to function properly, We can do this by edit
 Post above steps, we can download and install SonarQube
 
 **visit SonarQube install video**
+
+Once the SonarQube is set up, we need to integrate it with Jenkins. that way jenkins will send the package for static analysis. 
+
+1- Create a token from the SonarQube UI(My account> Security>Generate Token)
+
+we can also create a reverse proxy using nginx, same as we did for jenkins server.
+
+2- add the above created Token in credentials in jenkins UI.(dashnboard> manage Jenkins> credentials)
+
+3 - We need to install the sonar appropriate plugins(SonarQube scanner, Sonar Quality gate) in jenkins UI, that will use the above creds to function.
+
+Add the sonar analysis block in the Jenkins file.
+
+4- Configure the SonarQube server in the Jenkins UI(dashboard> manage Jenkins> configure systems> sonarQube scanner) - this step is to specify which server the sonar is situated in.
+
+5- Configure the SonarQube to install the scanner in the Jenkins UI(dashboard> manage Jenkins> FGlobal tool configuration> sonarQube scanner)
+
+6 - introduce a Quality gate --> This step enables us to block the deployment if the Quality fails. In order for us to achieve this, we need feedback from SonarQube about the quality result. for this we need to use a webhook from SonarQube.
+
+On SonarQube UI(Administration>Configuration>webhooks>Create)
+
+Add another stage in Jenkins file with Quality gate.  
+
+#Creating Docker image and pushing to DockerHub
+
+1- install the Docker Plugins in the Jenkins UI. 
+![image](https://github.com/KingZeus0108/end-to-end-CICD/assets/105196020/f463a566-2054-4ab7-bd0a-e1b92c4ea17e)
+
+Create env variables block in the Jenkins file that will be used when creating the containers.
+
+2- setup the Dockerhub credential which the Jenkins will use for authenticating Docker Hub. (Dashboard>Manage Jenkins> credentials> system> global credentials)
+
+3 - Once the above setup is completed, we can go ahead and add the docker stage in the Jenkins file.
+
+4 - Create a Docker file in the root of the source code.
+
+test is the CI is working as expected. 
