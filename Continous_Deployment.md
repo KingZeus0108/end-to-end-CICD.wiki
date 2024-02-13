@@ -127,11 +127,11 @@ we will be passing in a token as parameter that we will be getting from Jenkins 
 
 On the Jekins UI, create another Pipeline. configure it and select the "This Project is parameterized" > add a string parameter> mention the name of the name of the token = IMAGE_TAG. and add the token name = gitops-token in the UI.
 
-This Pipeline will need another Git-repo that has the Deployment and svc yaml file and the new Jenkins file(This is what the ArgoCD will watch to get the desired state)
+This Pipeline will need another Git-repo that has the Deployment and svc yaml file and the new Jenkins file[CI-CD] (This is what the ArgoCD will watch to get the desired state)
 
 
 #Edit the image name in the deployment.yaml with the new Tag for every build.
-We can achieve this by adding another stage in the Jenkins file. 
+We can achieve this by adding stage in the CI-CD Jenkins file. 
 
 
 
