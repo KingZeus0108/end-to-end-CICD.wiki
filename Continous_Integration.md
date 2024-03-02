@@ -63,13 +63,15 @@ We will need to install docker on the agent as this will be creating the image a
 To be able to create a images, the Jenkins user on this machine will need to run docker commands, there we will need to add the Jekins user to docker group using --> `sudo usermod -aG docker jenkins`
 
 # Create a Remote SSH connection between the Jenkins controller and its Agent
-1 - from the master/controller server, SSH into the agent server (This provides the necessary permission to the user from the master to agent server)
-`ssh username@Agent_IP`
-create the rsa key-pair using the command ssh-keygen.(make sure the ~/.ssh folder is present, create if not)
-copy this rsa_pub of the agent and paste it in the master ~/.ssh/authorized_keys file.
 
-we can also create the connection from jenkins UI by copying and pasting the given command on to the agent from the controller.
-2 - The Agent setup needs to be also made from the UI. We need to provide the rsa_pub key in the UI, in the credentials section.
+do a `sudo passwd jenkins` on UI server(this is the jenkins user created when installing jenkins app on master)
+`mkdir .ssh`
+ssh@<agents IP> to create the knownhost file on the master server
+`cd .ssh`
+`ssh-keygen`
+copy the id_rsa.pub to the .ssh/authorized.Keys on the agent server.
+copy the pvt key as a credential on the jenkins dashboard (we need to make sure the .pub is also present in the autorized_keys file of the UI server)
+
 
 # Reverse Proxy using Nginx
 Install nginx on the server that you want to create the reverse proxy on. 
