@@ -33,18 +33,24 @@ K8 agent components
 Docker
 
 
-**Server1(Jenkins Master)**
+**Server1(Jenkins-UI)**
 **NOTE: Any tools that we will be installing on worker Nodes, the corresponding plugins must be installed in Jekins via the UI.**
 1- sudo apt update
 2- sudo apt upgrade 
 
-install Java commands.
-<>
+sudo apt install openjdk-11-jdk -y
 
-install Jenkins commands.
-<>
+sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+sudo apt-get update
+sudo apt-get install jenkins -y
 
 confirm if Jenkins is running.
+![image](https://github.com/KingZeus0108/end-to-end-CICD/assets/105196020/b0995398-e45a-4bfd-be4c-bde47b72ca6f)
+
 We can disable the hogging up of resource on our master by making the number of executors to 0 in the built-in node from the Jenkins UI.
 ![image](https://github.com/KingZeus0108/end-to-end-CICD/assets/105196020/8adaf8a7-f8b0-4894-a6ab-443b75c63689)
 
@@ -52,7 +58,7 @@ We can disable the hogging up of resource on our master by making the number of 
 **Server2(Jenkins Agent 1)**
 install Jenkins-agent and Java JDK.
 we will need to create another user called Jenkins(`sudo adduser jenkins`), we want to run Jenkins as a specific user and not as root user.
-provide machine root access to user Jenkins (`sudo usermod -aG root jenkins`)
+provide machine-root access to user Jenkins (`sudo usermod -aG root jenkins`)
 We will need to install docker on the agent as this will be creating the image and push to DockerHub.
 To be able to create a images, the Jenkins user on this machine will need to run docker commands, there we will need to add the Jekins user to docker group using --> `sudo usermod -aG docker jenkins`
 
