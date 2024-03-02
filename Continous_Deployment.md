@@ -10,19 +10,27 @@ Docker
 
 **server4(K8 control plane) **
 K8 master
-ArgoCD 
+ArgoCD
+Docker
 
 The control plane and ArgoCD is installed on the same server. 
-`sudo apt update`
-`sudo apt upgrade`
-<Create K8 cluster command from the official documentations>
-1-download the needed dependencies.
-2- `mkdir .kube`
-3- `cd .kube`
-4- `cp /etc/<yaml of the cluster of K8> ./config`
-5- change the ownership of the config file to the user. `sudo chown user:group config`
-6- `chmod 600 config`
-7- `export KUBECONFIG=~/.kube/config`
+
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl start docker
+sudo systemctl enable docker
+
+sudo apt update
+sudo apt install -y apt-transport-https curl
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+sudo apt update
+sudo apt install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+sudo kubeadm init
+
+You get the command to make your Nodes join after the init command. (The shown command must be run as a root on agent server)
 
 **ArgoCD installation**
 1 - The ArgoCD is installed on the server using a YAML file, using `kubectl appy -f <filename>`
